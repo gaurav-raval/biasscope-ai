@@ -9,7 +9,7 @@
     <img src="https://img.shields.io/badge/-Oxylabs-23E6A8?style=for-the-badge" />
     <img src="https://img.shields.io/badge/-PostHog-F54E00?style=for-the-badge&logo=posthog&logoColor=white" />
     <br />
-    <img src="https://img.shields.io/badge/-OpenAI-000000?style=for-the-badge&logo=openai&logoColor=white" />
+    <img src="https://img.shields.io/badge/-Google_Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" />
     <img src="https://img.shields.io/badge/-Vercel_AI_SDK-000000?style=for-the-badge&logo=vercel&logoColor=white" />
   </div>
 
@@ -38,7 +38,7 @@ Project rules, architecture, and data model conventions are documented in `AGENT
 - **[Clerk](https://clerk.com/)** — Authentication, sign-in/sign-up UI, and protected route middleware.
 - **[Oxylabs](https://oxylabs.io/)** — Web Scraper API and Scheduler for scraping active source homepages.
 - **[Vercel AI SDK](https://sdk.vercel.ai/)** — Structured AI output generation with Zod validation.
-- **[OpenAI](https://openai.com/)** — Powers article analysis (`gpt-4o-mini`). *(`text-embedding-3-small` embeddings for pgvector Related Articles are planned per `AGENTS.md` §20.)*
+- **[Google Gemini](https://ai.google.dev/)** — Powers article analysis (`gemini-2.5-flash`) via the Vercel AI SDK. *(Embeddings for pgvector Related Articles are planned per `AGENTS.md` §20.)*
 - **[PostHog](https://posthog.com/)** — Product analytics and event tracking via a `/ingest` reverse proxy.
 - **[Vercel Cron](https://vercel.com/docs/cron-jobs)** — Hourly trigger for `/api/cron/pipeline`.
 
@@ -70,7 +70,7 @@ npm install
 
 **Set Up Environment Variables**
 
-Copy `.env.example` to `.env.local` and fill in your credentials from [Clerk](https://clerk.com/), [Supabase](https://supabase.com/), [Oxylabs](https://oxylabs.io/), [OpenAI](https://platform.openai.com/), and [PostHog](https://posthog.com/):
+Copy `.env.example` to `.env.local` and fill in your credentials from [Clerk](https://clerk.com/), [Supabase](https://supabase.com/), [Oxylabs](https://oxylabs.io/), [Google AI Studio](https://aistudio.google.com/), and [PostHog](https://posthog.com/):
 
 ```bash
 cp .env.example .env.local

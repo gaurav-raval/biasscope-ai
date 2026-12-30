@@ -70,7 +70,7 @@ Use them for:
 - `clerk`: authentication and protected routes
 - `supabase`: schema, migrations, queries, service role usage, dedupe, logs, pgvector
 - `oxylabs-web-scraper`: Oxylabs Web Scraper API, Scheduler, scheduled jobs, scraping behavior
-- `ai-sdk`: Vercel AI SDK and OpenAI provider usage, model calls, AI analysis output handling
+- `ai-sdk`: Vercel AI SDK and Google Gemini provider usage, model calls, AI analysis output handling
 
 Do not invent new skills.
 
@@ -134,7 +134,7 @@ Use:
 - Oxylabs Scheduler
 - Cheerio
 - Vercel AI SDK
-- OpenAI provider
+- Google Gemini provider (`@ai-sdk/google`)
 - Zod
 - Tailwind CSS
 - shadcn/ui
@@ -629,7 +629,7 @@ Never expose to browser code:
 
 - Supabase service role key
 - Oxylabs credentials
-- OpenAI credentials
+- Google Gemini credentials (`GOOGLE_GENERATIVE_AI_API_KEY`)
 - scheduler/admin secrets
 
 Never run from browser code:
@@ -653,7 +653,7 @@ Canonical list lives in `.env.example`. Only `NEXT_PUBLIC_*` values may reach br
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY`                                               | Supabase anon key                                                                       | client + server |
 | `SUPABASE_SERVICE_ROLE_KEY`                                                   | Service-role DB access for writes and pipeline reads                                    | server only     |
 | `OXY_WSA_USERNAME` / `OXY_WSA_PASSWORD`                                       | Oxylabs Web Scraper API + Scheduler auth                                                | server only     |
-| `OPENAI_API_KEY`                                                              | AI analysis and `text-embedding-3-small`                                                | server only     |
+| `GOOGLE_GENERATIVE_AI_API_KEY`                                                | AI analysis via Google Gemini (`gemini-2.5-flash`)                                      | server only     |
 | `BIASSCOPE_ADMIN_SECRET`                                                         | Shared secret for `x-biasscope-admin-secret` on action routes (section 15)                 | server only     |
 | `ANALYSIS_BATCH_SIZE`                                                         | Optional; articles analyzed per batch (default 5)                                       | server only     |
 | `CRON_SECRET`                                                                 | Protects `GET /api/cron/pipeline`; injected by Vercel, not in `.env.local` (section 18) | server only     |
